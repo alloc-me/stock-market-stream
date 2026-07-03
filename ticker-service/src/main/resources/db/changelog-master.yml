@@ -1,0 +1,3 @@
+databaseChangeLog:
+  - include:
+      file: db/changelogs/001_create_models.sql

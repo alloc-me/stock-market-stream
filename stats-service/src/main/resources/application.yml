@@ -1,0 +1,29 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/mydb
+    username: postgres
+    password: postgres
+
+  liquibase:
+    change-log: classpath:db/changelog-master.yml
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: price-consumer
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+
+grpc:
+  client:
+    ticker-service:
+      address: static://localhost:9090
+      negotiation-type: plaintext

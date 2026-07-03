@@ -1,0 +1,3 @@
+rootProject.name = 'Stock-market-stream'
+include 'ticker-service'
+include 'stats-service'
